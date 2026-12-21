@@ -97,11 +97,11 @@ The design is split into five modules, with the top module connecting them toget
 
 | Module | File | Clock Domain | Description |
 |:------|:-----|:------------:|:-----------|
-| `async_fifo` | [async_fifo.v](Asynchronous%20FIFO/async_fifo.v) | Both | Top module. Instantiates and connects all sub-modules. Gates the memory write enable with `wr_en & ~wfull`. |
-| `fifo_mem` | [fifo_mem.v](Asynchronous%20FIFO/fifo_mem.v) | Write (write port) | 2^`ADDR_WIDTH` x `DATA_WIDTH` dual-port memory (16x8 by default). Synchronous write on `wclk`, combinational read. |
-| `wptr_full` | [wptr_full.v](Asynchronous%20FIFO/wptr_full.v) | Write | Write pointer handler. Keeps the binary write counter, generates the Gray write pointer and the registered `wfull` flag. |
-| `rptr_empty` | [rptr_empty.v](Asynchronous%20FIFO/rptr_empty.v) | Read | Read pointer handler. Keeps the binary read counter, generates the Gray read pointer and the registered `rempty` flag. |
-| `sync_2ff` | [sync_2ff.v](Asynchronous%20FIFO/sync_2ff.v) | Destination | Parameterized two-flop synchronizer. Instantiated twice: `sync_r2w` (read pointer into `wclk` domain) and `sync_w2r` (write pointer into `rclk` domain). |
+| `async_fifo` | [async_fifo.v]([Asynchronous%20FIFO/async_fifo.v](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Verilog%20Code/async_fifo.v)) | Both | Top module. Instantiates and connects all sub-modules. Gates the memory write enable with `wr_en & ~wfull`. |
+| `fifo_mem` | [fifo_mem.v](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Verilog%20Code/fifo_mem.v) | Write (write port) | 2^`ADDR_WIDTH` x `DATA_WIDTH` dual-port memory (16x8 by default). Synchronous write on `wclk`, combinational read. |
+| `wptr_full` | [wptr_full.v](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Verilog%20Code/wptr_full.v) | Write | Write pointer handler. Keeps the binary write counter, generates the Gray write pointer and the registered `wfull` flag. |
+| `rptr_empty` | [rptr_empty.v](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Verilog%20Code/rptr_empty.v) | Read | Read pointer handler. Keeps the binary read counter, generates the Gray read pointer and the registered `rempty` flag. |
+| `sync_2ff` | [sync_2ff.v](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Verilog%20Code/sync_2ff.v) | Destination | Parameterized two-flop synchronizer. Instantiated twice: `sync_r2w` (read pointer into `wclk` domain) and `sync_w2r` (write pointer into `rclk` domain). |
 
 The data flow between the modules is:
 ```
@@ -115,10 +115,10 @@ The data flow between the modules is:
                                              |
 ```
 The RTL Schematic of the top module is given below.
-![RTL Schematic](Assets/Schematic.png)
+![RTL Schematic](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Assets/Schematic.png)
 
 ## Testbench
-[tb_async_fifo.v](Asynchronous%20FIFO/tb_async_fifo.v) is the Verilog code for the testbench module. The write clock runs at **200 MHz** (5 ns period) and the read clock runs at **100 MHz** (10 ns period), so the writer is twice as fast as the reader. Both domains are held in reset for about 20 ns and then released.
+[tb_async_fifo.v](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Verilog%20Code/tb_async_fifo.v) is the Verilog code for the testbench module. The write clock runs at **200 MHz** (5 ns period) and the read clock runs at **100 MHz** (10 ns period), so the writer is twice as fast as the reader. Both domains are held in reset for about 20 ns and then released.
 
 The testbench includes two cases :
 1. **Write until full** : 16 words (`0` to `15`) are written on consecutive `wclk` cycles to fill the FIFO.
@@ -127,10 +127,10 @@ The testbench includes two cases :
 Inputs are driven on the falling edge of each clock so that they are stable at the active rising edge. Simulation waveforms are given below.
 
 **Write phase (FIFO filling up):**
-![Sim Waveform - Write](Assets/Waveform_1.png)
+![Sim Waveform - Write](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Assets/wave%20-%201.png)
 
 **Read phase (FIFO draining):**
-![Sim Waveform - Read](Assets/Waveform_2.png)
+![Sim Waveform - Read](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Assets/wave%20-%202.png)
 
 ## Results
 The Asynchronous FIFO design was simulated using the testbench, and the waveforms were checked. The following results are observed :
