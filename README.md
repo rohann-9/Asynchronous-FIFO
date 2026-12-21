@@ -92,6 +92,9 @@ This delay only makes the flags conservative. The FIFO can never overflow or und
 | `DATA_WIDTH` | 8 | Width of each FIFO entry in bits |
 | `ADDR_WIDTH` | 4 | Address width; FIFO depth = 2^`ADDR_WIDTH` |
 
+The block diagram is given by:
+![Async](https://github.com/rohann-9/Synchronous-FIFO/blob/main/Assets/async.png)
+
 ## Design
 The design is split into five modules, with the top module connecting them together:
 
@@ -103,17 +106,6 @@ The design is split into five modules, with the top module connecting them toget
 | `rptr_empty` | [rptr_empty.v](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Verilog%20Code/rptr_empty.v) | Read | Read pointer handler. Keeps the binary read counter, generates the Gray read pointer and the registered `rempty` flag. |
 | `sync_2ff` | [sync_2ff.v](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Verilog%20Code/sync_2ff.v) | Destination | Parameterized two-flop synchronizer. Instantiated twice: `sync_r2w` (read pointer into `wclk` domain) and `sync_w2r` (write pointer into `rclk` domain). |
 
-The data flow between the modules is:
-```
-              wclk domain                    |                rclk domain
-                                             |
- wr_en ──► wptr_full ── wptr (Gray) ─────────┼──► sync_w2r ── rq2_wptr ──► rptr_empty ◄── rd_en
-              │  ▲                           |                                │  │
-         waddr│  └── wq2_rptr ◄── sync_r2w ◄─┼───────── rptr (Gray) ──────────┘  │raddr
-              ▼                              |                                   ▼
- wdata ──► fifo_mem (write port) ════════════╪══════════ (read port) ──────────► rdata
-                                             |
-```
 The RTL Schematic of the top module is given below.
 ![RTL Schematic](https://github.com/rohann-9/Asynchronous-FIFO/blob/main/Asynchronous%20FIFO/Assets/Schematic.png)
 
